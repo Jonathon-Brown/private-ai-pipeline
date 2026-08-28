@@ -1,0 +1,20 @@
+# Never commit private client data or indexes
+.vectorstore/
+**/.vectorstore/
+corpus/            # a user's own document corpus stays local
+**/corpus/
+*.log
+skipped.log
+
+# NOTE: sample_corpus/ is intentionally tracked (public-domain CFPB PDFs) so the
+# demo runs on a fresh clone. Do not add private documents to it.
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# OS
+.DS_Store
