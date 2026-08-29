@@ -98,6 +98,10 @@ def tag_for(meta: dict) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Force UTF-8 output so non-ASCII answers don't crash on a Windows console /
+    # redirected stdout (which otherwise falls back to the locale code page).
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="Query a local RAG corpus.")
     ap.add_argument("question", help="Your question, quoted.")
     ap.add_argument("--db", required=True,
@@ -131,7 +135,7 @@ def main(argv: list[str] | None = None) -> int:
         return 3
 
     if collection.count() == 0:
-        print("The corpus is empty — nothing has been ingested yet.")
+        print("The corpus is empty - nothing has been ingested yet.")
         return 0
 
     qvec = embed(args.ollama_url, args.embed_model, EMBED_QUERY_PREFIX + args.question)

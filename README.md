@@ -62,7 +62,61 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-That's it — no other services required.
+That's it - no other services required.
+
+---
+
+## Install from zero - Windows 10/11
+
+The same stack runs on Windows; only the setup commands differ.
+
+### 1. Python 3.11
+
+Install **Python 3.11 or 3.12** from
+[python.org](https://www.python.org/downloads/windows/), and check
+*"Add python.exe to PATH"* during setup. Use 3.11/3.12 specifically: **chromadb
+ships prebuilt wheels for those versions**, whereas the newest Python (3.13+) may
+lack wheels for some dependencies and would then require the Microsoft C++ Build
+Tools to compile.
+
+### 2. Ollama
+
+Install the **Ollama for Windows** app from
+[ollama.com/download](https://ollama.com/download). It runs a local server at
+http://localhost:11434 automatically.
+
+### 3. Pull the models
+
+```powershell
+ollama pull qwen3:8b
+ollama pull nomic-embed-text
+# optional: ollama pull qwen3:32b
+```
+
+### 4. Clone and set up the pipeline
+
+```powershell
+git clone https://github.com/<your-user>/private-ai-pipeline.git
+cd private-ai-pipeline
+py -3.11 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Then use the same commands as elsewhere in this README, but call **`python`**
+instead of `python3`:
+
+```powershell
+python ingest.py sample_corpus
+python query.py "What is a Closing Disclosure and when must the borrower receive it?" --db sample_corpus\.vectorstore
+```
+
+**Long paths (important):** Chroma stores its index under
+`<corpus>\.vectorstore\...`. Windows' default 260-character path limit can break
+ingestion of deeply-nested corpora. Either **enable long paths** (set
+`HKLM\SYSTEM\CurrentControlSet\Control\FileSystem\LongPathsEnabled` to `1` in the
+registry, or via Group Policy), or **keep the corpus folder near the drive root**
+(e.g. `C:\corpus`).
 
 ---
 

@@ -7,11 +7,16 @@
 from __future__ import annotations
 import argparse
 import csv
+import sys
 from collections import Counter
 from pathlib import Path
 
 
 def main() -> int:
+    # Force UTF-8 output so non-ASCII manifest values don't crash on a Windows
+    # console / redirected stdout (which otherwise uses the locale code page).
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=str(Path.home() / "private-ai-demo/corpus/.vectorstore"))
     ap.add_argument("--manifest", default=str(Path.home() / "private-ai-demo/manifest.csv"))

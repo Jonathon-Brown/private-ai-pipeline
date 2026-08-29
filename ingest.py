@@ -44,7 +44,7 @@ DEFAULT_CHAT_MODEL = os.environ.get("CHAT_MODEL", "qwen3:8b")
 
 # nomic-embed-text is trained with task prefixes; documents must be embedded
 # with "search_document: ". Set to "" (env EMBED_DOC_PREFIX="") for models that
-# don't use prefixes. Queries use "search_query: " in query.py — keep them paired.
+# don't use prefixes. Queries use "search_query: " in query.py - keep them paired.
 EMBED_DOC_PREFIX = os.environ.get("EMBED_DOC_PREFIX", "search_document: ")
 
 DEFAULT_CHUNK_CHARS = int(os.environ.get("CHUNK_CHARS", "1200"))   # ~300 tokens
@@ -223,6 +223,10 @@ def file_id(path: Path, root: Path, chunk_idx: int) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Force UTF-8 output so non-ASCII filenames/logs don't crash on a Windows
+    # console / redirected stdout (which otherwise uses the locale code page).
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="Local RAG ingest (PDF/DOCX/text).")
     ap.add_argument("folder", help="Folder to ingest (walked recursively).")
     ap.add_argument("--db", default=None,
